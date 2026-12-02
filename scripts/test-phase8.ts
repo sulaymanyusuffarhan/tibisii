@@ -11,6 +11,7 @@ function main(){
  assert.match(css,/\.admin-frame|\.admin-sidebar/,'administration shell styles exist');
  const publicShell=fs.readFileSync('src/components/public/PublicHeader.tsx','utf8');assert.match(publicShell,/aria-label=/,'primary navigation has an accessible label');assert.match(publicShell,/mobile-nav/,'mobile navigation is present');
  const forms=fs.readFileSync('src/components/public/FormSubmissionPanel.tsx','utf8');assert.match(forms,/<label[^>]*>[^<]*[\s\S]*?name="fullName"/,'required form fields are wrapped by labels');assert.match(forms,/name="consent"[^>]*required/,'consent is an explicit required checkbox');assert.match(forms,/role="alert"/,'form errors are announced to assistive technology');
- console.log('Phase 8 static regression checks passed: seven responsive breakpoints, reduced-motion support, keyboard focus, viewport containers, responsive media grids and core navigation/form accessibility. These source checks complement, but do not replace, visual browser testing at real viewport sizes.');
+ const media=fs.readFileSync('src/components/admin/MediaLibrary.tsx','utf8');assert.match(media,/<input type="file" name="file"/,'media upload file is included in the multipart FormData payload');
+ console.log('Phase 8 static regression checks passed: seven responsive breakpoints, reduced-motion support, keyboard focus, viewport containers, responsive media grids, core navigation/form accessibility and named media upload field. These source checks complement, but do not replace, visual browser testing at real viewport sizes.');
 }
 try{main()}catch(error){console.error('Phase 8 responsive/security regression checks failed:',error);process.exitCode=1}
