@@ -14,5 +14,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const requestHeaders = await headers();
   const language = requestHeaders.get('x-locale') === 'en' ? 'en' : 'sw';
-  return <html lang={language}><body>{children}</body></html>;
+  // Browser extensions (for example, Grammarly) may inject attributes into <body>
+  // before React hydrates. Suppress that external attribute mismatch at this node.
+  return <html lang={language}><body suppressHydrationWarning>{children}</body></html>;
 }

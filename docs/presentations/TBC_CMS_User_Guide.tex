@@ -1,0 +1,168 @@
+% Compile with pdfLaTeX in Overleaf (standard Beamer setup).
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\definecolor{TBCBlue}{HTML}{0057A8}
+\definecolor{TBCNavy}{HTML}{003F7A}
+\definecolor{TBCYellow}{HTML}{FFCC00}
+\definecolor{SoftBlue}{HTML}{EAF3FC}
+\definecolor{Ink}{HTML}{17343A}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=TBCBlue}
+\setbeamercolor{frametitle}{fg=white,bg=TBCNavy}
+\setbeamercolor{title}{fg=white,bg=TBCNavy}
+\setbeamercolor{block title}{fg=white,bg=TBCBlue}
+\setbeamercolor{block body}{fg=Ink,bg=SoftBlue}
+\setbeamercolor{alerted text}{fg=TBCNavy}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize item}{\color{TBCYellow}\raisebox{0.15ex}{\small\textbullet}}
+\setbeamertemplate{itemize subitem}{\color{TBCBlue}\scriptsize\textbullet}
+\setlength{\parskip}{3pt}
+\hypersetup{colorlinks=true,urlcolor=TBCBlue,linkcolor=TBCBlue}
+
+\title{Using the TBC Corporate Communication Portal}
+\subtitle{Administrator quick guide: sections, content, review and publishing}
+\author{Tanzania Broadcasting Corporation}
+\institute{Corporate Communications \& Public Relations}
+\date{19 November 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vfill
+  \centering\small\color{TBCNavy}Bilingual public information, managed through an editorial workflow
+\end{frame}
+
+\begin{frame}{What this portal is for}
+\begin{itemize}
+  \item The corporate portal shares institutional information, approved announcements, activities, publications and public-service details.
+  \item It complements the main TBC broadcasting and news website; it is not a replacement for the newsroom site.
+  \item Editors create and save drafts. Authorized reviewers approve and publish content.
+  \item Public pages are available in Kiswahili and English. Kiswahili is the default; English is an optional translation in the article editor.
+\end{itemize}
+\begin{block}{Keep in mind}
+Publish only information, images and documents that have been checked and approved for public release.
+\end{block}
+\end{frame}
+
+\begin{frame}{Sign in and find your workspace}
+\begin{enumerate}
+  \item Open the portal's \texttt{/admin/login} address (for local development, for example, \texttt{http://localhost:3000/admin/login}).
+  \item Sign in with your own authorized staff account. Complete multi-factor authentication (MFA) if enabled or required.
+  \item Use the left navigation. What you can see and do depends on your assigned role and permissions.
+\end{enumerate}
+\vspace{2mm}
+\begin{tabular}{>{\bfseries}p{0.25\linewidth}p{0.66\linewidth}}
+Editorial & Articles and stories, institutional pages, events, publications.\\
+Operations & Media library, public enquiries and analytics.\\
+Administration & User accounts, roles and account security (permission-restricted).
+\end{tabular}
+\vspace{2mm}
+\small\textit{A local port can differ. Use the address/port configured for the environment you are demonstrating.}
+\end{frame}
+
+\begin{frame}{Where do the article ``Section'' choices come from?}
+The dropdown shown in the article editor is the article's \textbf{editorial module}, saved in the \texttt{articles.module} field. It is currently a fixed list in the editor source, not a list loaded dynamically from the database.
+
+\vspace{2mm}
+\begin{columns}[T]
+\column{0.49\linewidth}
+\begin{itemize}
+  \item Institutional announcement (\texttt{announcement})
+  \item Behind the scenes (\texttt{behind\_scenes})
+  \item TBC and community (\texttt{community})
+  \item Institutional visits (\texttt{hospitality})
+\end{itemize}
+\column{0.49\linewidth}
+\begin{itemize}
+  \item Achievements (\texttt{achievement})
+  \item Partnerships (\texttt{partnership})
+  \item Video story (\texttt{video})
+\end{itemize}
+\end{columns}
+\begin{block}{Implementation reference}
+The choices are in \texttt{src/components/admin/ContentWorkspace.tsx}. Public article lists filter on the module in \texttt{src/lib/public-site.ts} and are rendered by public route components.
+\end{block}
+\end{frame}
+
+\begin{frame}{Section is not the same as Category}
+\begin{itemize}
+  \item \textbf{Section/module} places an article in an editorial stream, such as announcements, community or behind-the-scenes stories. It controls which public listing can retrieve the article.
+  \item \textbf{Category} is a separate classification field (stored as \texttt{category\_slug}) for grouping/labeling content. In the current editor it is entered as a slug, not chosen from the Section dropdown.
+  \item The database has a \texttt{categories} table. Baseline categories are seeded by \texttt{src/lib/seed-data.ts}; the table is distinct from the article module list.
+  \item Choose the most accurate Section. Use the approved category convention your team has agreed; do not invent a new slug during a live demonstration.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Create an article or story}
+\begin{enumerate}
+  \item Go to \textbf{Articles \& stories} and choose \textbf{New article}.
+  \item Complete the required Kiswahili title, then select the appropriate Section. Add a concise summary and article body.
+  \item Add an English title, summary and body when a reviewed translation is available. Do not machine-fill or guess official translations.
+  \item Check the URL slug. Add the approved category slug and an approved featured image/alt text where available.
+  \item Use \textbf{Preview} to check the Kiswahili and English versions, then choose \textbf{Create draft}.
+\end{enumerate}
+\begin{block}{Draft first}
+Saving does not publish the article. A saved draft remains internal until it moves through the authorized review and publication steps.
+\end{block}
+\end{frame}
+
+\begin{frame}{Editorial review: draft to public}
+\centering
+\begin{tabular}{c c c c c}
+\textbf{Draft} & $\longrightarrow$ & \textbf{Submitted} & $\longrightarrow$ & \textbf{Under review}\\[2mm]
+ & & & & $\downarrow$\\[-1mm]
+\textbf{Published} & $\longleftarrow$ & \textbf{Approved} & $\longleftarrow$ & \textbf{Review decision}
+\end{tabular}
+\vspace{4mm}
+\begin{itemize}
+  \item Reviewers may request changes or reject a submission with an editorial note.
+  \item After approval, an authorized publisher can publish now or schedule a future publication.
+  \item The available actions are permission-based; a missing action usually means the signed-in role does not have that permission.
+  \item Re-check names, dates, links, image rights, alt text, language quality and approval before publication.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Other content areas}
+\begin{description}
+  \item[Institutional pages] Bilingual, evergreen information such as mandate, history and services. Pages use their own workflow and page fields.
+  \item[Events] Approved activities with title, summary, date/time and image. Check event dates and details carefully.
+  \item[Publications] Documents for the public library. Add the correct title, publication date and approved document asset/link.
+  \item[Media library] Upload and manage validated media. Use descriptive titles and accessible alt text; select approved assets in the content editor.
+  \item[Public enquiries] Review and handle incoming requests according to TBC procedures and privacy/retention policy.
+\end{description}
+\end{frame}
+
+\begin{frame}{Where homepage content is stored}
+\begin{itemize}
+  \item The database table \texttt{homepage\_sections} stores configurable hero, introduction, services, events and publications section text, images, calls to action, visibility and display order.
+  \item The initial baseline records are inserted by \texttt{src/lib/seed-data.ts}; the schema is defined in \texttt{db/migrations/001\_initial\_schema.sql}.
+  \item Published announcements and story cards come from the \texttt{articles} table, filtered by module and publication status. Events and publications come from their own tables.
+  \item The homepage layout and some presentation blocks are implemented in \texttt{src/app/(public)/[lang]/page.tsx}; not every visual block is a freely editable homepage section.
+  \item The current admin navigation has no dedicated homepage-section editor. Changes to those seeded homepage blocks may require an approved code/configuration change.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{A safe presentation-day checklist}
+\begin{enumerate}
+  \item Use a demonstration account and pre-approved sample content; never show passwords, MFA recovery codes or private enquiry details.
+  \item Create one draft announcement; point out the Section dropdown and explain its module value.
+  \item Show the Kiswahili and English fields, preview, media selection and save-as-draft behavior.
+  \item Demonstrate the review actions only with the proper reviewer/publisher account and explain that permissions control them.
+  \item Show where published articles appear on the public site, and distinguish article modules from categories and homepage configuration.
+  \item Confirm the browser address and language (\texttt{/sw} or \texttt{/en}) before presenting.
+\end{enumerate}
+\vfill
+\centering\large\color{TBCNavy}Thank you
+\end{frame}
+
+\end{document}
