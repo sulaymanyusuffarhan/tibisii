@@ -48,9 +48,9 @@ export async function getHomepageSections() {
   const db = await getDb();
   const result = await db.query<{
     id:string;section_key:string;section_type:string;title_sw:string;title_en:string;subtitle_sw:string;subtitle_en:string;
-    body_sw:string;body_en:string;cta_label_sw:string;cta_label_en:string;cta_url:string;image_url:string;image_alt_sw:string;image_alt_en:string;config_json:Record<string,unknown>;sort_order:number;is_demo:boolean;
-  }>(`SELECT id,section_key,section_type,title_sw,title_en,subtitle_sw,subtitle_en,body_sw,body_en,cta_label_sw,cta_label_en,cta_url,image_url,image_alt_sw,image_alt_en,config_json,sort_order,is_demo
-     FROM homepage_sections WHERE is_visible=TRUE ORDER BY sort_order ASC`);
+    body_sw:string;body_en:string;cta_label_sw:string;cta_label_en:string;cta_url:string;image_url:string;image_alt_sw:string;image_alt_en:string;config_json:Record<string,unknown>;sort_order:number;is_demo:boolean;is_visible:boolean;
+  }>(`SELECT id,section_key,section_type,title_sw,title_en,subtitle_sw,subtitle_en,body_sw,body_en,cta_label_sw,cta_label_en,cta_url,image_url,image_alt_sw,image_alt_en,config_json,sort_order,is_demo,is_visible
+     FROM homepage_sections ORDER BY sort_order ASC`);
   return result.rows;
 }
 
