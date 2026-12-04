@@ -148,7 +148,8 @@ Saving does not publish the article. A saved draft remains internal until it mov
   \item The initial baseline records are inserted by \texttt{src/lib/seed-data.ts}; the schema is defined in \texttt{db/migrations/001\_initial\_schema.sql}.
   \item Published announcements and story cards come from the \texttt{articles} table, filtered by module and publication status. Events and publications come from their own tables.
   \item The homepage layout and some presentation blocks are implemented in \texttt{src/app/(public)/[lang]/page.tsx}; not every visual block is a freely editable homepage section.
-  \item The current admin navigation has no dedicated homepage-section editor. Changes to those seeded homepage blocks may require an approved code/configuration change.
+  \item The admin navigation includes a \textbf{Homepage editor} for bilingual homepage blocks and carousel slides, plus a \textbf{Footer editor} for footer descriptions and the contact-pending message.
+  \item These configuration changes publish immediately and require Pages \& Site Design manage and publish permissions. Use approved public images and verify both language versions before saving.
 \end{itemize}
 \end{frame}
 
