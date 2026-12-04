@@ -65,6 +65,10 @@ export interface SiteSettingsMap {
   footer: {
     about_blurb_sw: string;
     about_blurb_en: string;
+    contact_heading_sw: string;
+    contact_heading_en: string;
+    contact_pending_sw: string;
+    contact_pending_en: string;
     copyright_sw: string;
     copyright_en: string;
     compliance_note_sw: string;
@@ -158,6 +162,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsMap = {
       'Tovuti hii inasimamiwa na Idara ya Mawasiliano na Uhusiano wa Umma ya TBC ikikamilisha tovuti kuu ya habari na matangazo (tbc.go.tz) kwa kutoa taarifa za kitaasisi, machapisho, ushirikiano na uhusiano wa wadau.',
     about_blurb_en:
       'Managed by the TBC Communication and Public Relations Department, complementing the main news and broadcasting portal (tbc.go.tz) with corporate identity, public records, partnerships, and stakeholder engagement.',
+    contact_heading_sw: 'Mawasiliano',
+    contact_heading_en: 'Contact',
+    contact_pending_sw: 'Taarifa za mawasiliano zinathibitishwa.',
+    contact_pending_en: 'Contact details are pending verification.',
     copyright_sw:
       '© 2026 Shirika la Utangazaji Tanzania (TBC). Haki zote zimehifadhiwa.',
     copyright_en:
